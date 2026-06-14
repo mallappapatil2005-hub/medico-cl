@@ -1,0 +1,419 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LifeLine Record - Home</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: url("{% static 'login2.png' %}") no-repeat center;
+            background-size: cover;
+        }
+
+
+        /* HEADER FIXED HEIGHT */
+        .header {
+            height: 70px;
+            /* fixed navbar height */
+            padding: 0 40px;
+            /* remove vertical padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        /* LOGO CONTROL */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo-area img {
+            height: 90px;
+            /* control logo height */
+            width: auto;
+            /* keep aspect ratio */
+            object-fit: contain;
+        }
+
+        /* TEXT */
+        .logo-area h2 {
+            font-size: 20px;
+            margin-left: 8px;
+        }
+
+        /* NAV */
+        .nav {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        /* NAVBAR */
+        .nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #160611;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #1aa3a3;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: #0b3c6f;
+        }
+
+        .hero-text p {
+            margin-top: 15px;
+            color: #121010;
+            line-height: 1.5;
+        }
+
+        .hero img {
+            flex: 1;
+            max-width: 600px;
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        /* CARDS */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 50px auto;
+            flex-wrap: wrap;
+            max-width: 1100px;
+        }
+
+        .card {
+            width: 230px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .card1 {
+            background: linear-gradient(to right, #edddd9, #feb47b);
+        }
+
+        .card2 {
+            background: linear-gradient(to right, #d7c1ef, #c2d3f2);
+        }
+
+        .card3 {
+            background: linear-gradient(to right, #c3f3e4, #e6ebef);
+        }
+
+        .card4 {
+            background: linear-gradient(to right, #efd3b0, #ffd200);
+        }
+
+
+        /* COMMON TRANSITION */
+        .card,
+        .service-box {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* CARD HOVER */
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* ABOUT */
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about img {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .about-text {
+            max-width: 500px;
+        }
+
+        .about-text h2 {
+            color: #0b3c6f;
+            margin-bottom: 10px;
+        }
+
+        .about-text p {
+            color: #110e0e;
+        }
+
+        .about-text ul {
+            margin-top: 15px;
+        }
+
+        .about-text li {
+            margin-bottom: 8px;
+            color: #191515;
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .service-box {
+            width: 280px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .service-box h3 {
+            color: #0b3c6f;
+            margin-bottom: 10px;
+        }
+
+        /* SERVICE BOX HOVER */
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* OPTIONAL: TEXT COLOR CHANGE */
+        .card:hover {
+            color: #0b3c6f;
+        }
+
+        .service-box:hover h3 {
+            color: #1aa3a3;
+        }
+
+        /* CONTACT */
+        .contact {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h2 {
+            color: #0b3c6f;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .contact-info i {
+            color: #1aa3a3;
+            margin-right: 10px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 12px;
+            background: #1aa3a3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #0b3c6f;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1aa3a3;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <img src="{% static 'leftlogo.png' %}">
+            <h2>LifeLine Record</h2>
+        </div>
+
+        <div class="nav">
+            {% include 'index_menu.html' %}
+            <a href="{% url 'logcheck' %}">Login</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Digital Patient Health Record System</h1>
+            <p>Manage patient records, appointments, billing and prescriptions securely in one platform.
+                To simplify healthcare management by providing a centralized, secure, and easy-to-use platform for
+                maintaining patient records and improving communication between patients and doctors.</p>
+        </div>
+
+        <img src="{% static 'hero.png' %}">
+    </div>
+
+    <!-- FEATURE CARDS -->
+    <div class="features">
+        <div class="card card1">Patient Management</div>
+        <div class="card card2">Doctor Module</div>
+        <div class="card card3">Appointments</div>
+        <div class="card card4">Billing System</div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about" id="about">
+
+        <img src="{% static 'about.png' %}">
+
+        <div class="about-text">
+            <h2>About LifeLine Record</h2>
+            <p>This system helps hospitals and clinics to manage all patient data digitally and securely.</p>
+
+            <ul>
+                <li>✔ Online appointment booking</li>
+                <li>✔ Medical records management</li>
+                <li>✔ Lab reports & prescriptions</li>
+                <li>✔ Managing bills & reports</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services" id="services">
+
+        <div class="service-box">
+            <h3>Patient Records</h3>
+            <p>Store and access complete medical history anytime.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Prescriptions</h3>
+            <p>Doctors can create and manage prescriptions easily.</p>
+        </div>
+
+        <div class="service-box">
+            <h3>Billing System</h3>
+            <p>Track & manage payments easily.</p>
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 LifeLine Record | Digital Health System
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appointment Form - LifeLine Record</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    min-height: 100vh;
+    background: url('{% static "login1.png" %}') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(196,236,246,0.4);
+    z-index: -1;
+}
+
+/* HEADER */
+.header {
+    height: 70px;
+    background: rgba(140, 212, 246, 0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area img {
+    width: 50px;
+    margin-right: 10px;
+}
+
+.life {
+    color: #0b3c6f;
+    font-weight: bold;
+}
+
+.record {
+    color: #007a7a;
+    font-weight: bold;
+}
+
+/* NAVBAR */
+.nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    color: white;
+}
+
+/* FORM CONTAINER */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FORM BOX */
+.form-box {
+    width: 520px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0b3c6f;
+}
+
+/* INPUT GROUP */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.input-group input:focus {
+    border-color: #1aa3a3;
+    outline: none;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #1aa3a3;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #148f8f;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #1aa3a3;
+    color: white;
+}
+</style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src="{% static 'leftlogo.png' %}">
+        <h2><span class="life">LifeLine</span> <span class="record">Record</span></h2>
+    </div>
+
+    <div class="nav">
+        {% if usertype == 'admin' %}{% include 'admin_menu.html' %}
+        {% elif usertype == 'doctor' %}{% include 'doctor_menu.html' %}
+        {% elif usertype == 'patient' %}{% include 'patient_menu.html' %}
+        {% else %}<a href="{% url 'showindex' %}">Login</a>{% endif %}
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="container">
+    <div class="form-box">
+        <h2>Book Appointment</h2>
+
+        <form method="post" action="{% url 'insertappointment' %}">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Patient (Your Name / ID)</label>
+                <input type="text" name="t1" value="{{ username }}" required>
+            </div>
+
+            <div class="input-group">
+                <label>Select Doctor</label>
+                <select id="doctorSelect" name="t2" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;font-size:1rem;">
+                    <option value="">-- Choose Doctor --</option>
+                    {% for d in doctors %}
+                    <option value="{{ d.user }}"
+                            data-days="{{ d.available_days }}"
+                            data-spec="{{ d.specialization }}">
+                        {{ d.user }} — {{ d.specialization }} | {{ d.available_days }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <!-- Slot info badge shown below dropdown -->
+                <div id="slotInfo" style="display:none; margin-top:8px; padding:8px 12px;
+                     background:linear-gradient(135deg,#e8f8f5,#d1f2eb);
+                     border-left:4px solid #1aa3a3; border-radius:6px; font-size:0.95rem;">
+                    <span id="slotDays" style="color:#0b3c6f; font-weight:600;"></span><br>
+                    <span id="slotCount" style="color:#007a7a; font-weight:700;"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Appointment Date</label>
+                <input type="date" id="date" name="t3">
+            </div>
+
+            <div class="input-group">
+                <label>Appointment Time</label>
+                <input type="time" name="t4" required>
+            </div>
+
+            <div class="input-group">
+                <label>Reason for Visit</label>
+                <input type="text" name="t5" placeholder="Describe your symptoms" required>
+            </div>
+
+            {% if msg %}
+            <p style="text-align:center; color:green; font-weight:600; margin-bottom:10px;">{{ msg }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn">Book Appointment</button>
+        </form>
+    </div>
+</div>
+<script>
+    // ── Date default & min ──────────────────────────────────────────
+    const dateInput = document.getElementById("date");
+    let today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    // ── Slot data from server ────────────────────────────────────────
+    const slotData = {{ slot_data_json|safe }};
+    const MAX_SLOTS = 6;
+
+    const doctorSelect = document.getElementById("doctorSelect");
+    const slotInfo    = document.getElementById("slotInfo");
+    const slotDays    = document.getElementById("slotDays");
+    const slotCount   = document.getElementById("slotCount");
+
+    function updateSlotInfo() {
+        const docUser = doctorSelect.value;
+        const selDate = dateInput.value;
+
+        if (!docUser || !slotData[docUser]) {
+            slotInfo.style.display = 'none';
+            return;
+        }
+
+        const info     = slotData[docUser];
+        const dateMap  = info.date_map  || {};
+        const days     = info.days      || 'N/A';
+        const used     = dateMap[selDate] || 0;
+        const left     = Math.max(0, MAX_SLOTS - used);
+
+        slotDays.textContent  = '📅 Available Days: ' + days;
+
+        if (left === 0) {
+            slotCount.textContent = '🔴 Fully Booked on ' + selDate + ' (0 slots left)';
+            slotCount.style.color = '#cc0000';
+        } else {
+            slotCount.textContent = '🟢 Slots Available on ' + selDate + ': ' + left + ' / ' + MAX_SLOTS;
+            slotCount.style.color = '#007a7a';
+        }
+
+        slotInfo.style.display = 'block';
+    }
+
+    doctorSelect.addEventListener('change', updateSlotInfo);
+    dateInput.addEventListener('change', updateSlotInfo);
+</script>
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 LifeLine Record
+</div>
+
+</body>
+</html>

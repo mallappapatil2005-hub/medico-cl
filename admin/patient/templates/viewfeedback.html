@@ -1,0 +1,216 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feedback Records - LifeLine Record</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: url('{% static "login1.png" %}') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(196,236,246,0.4);
+    z-index: -1;
+}
+
+/* HEADER */
+.header {
+    height: 70px;
+    background: rgba(140, 212, 246, 0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+
+}
+
+.logo-area img {
+    width: 90px;
+    margin-right: 10px;
+}
+
+.life {
+    color: #0b3c6f;
+    font-weight: bold;
+}
+
+.record {
+    color: #007a7a;
+    font-weight: bold;
+}
+
+/* NAVBAR */
+.nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+
+.nav a:hover {
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* TABLE CARD (BALANCED DESIGN) */
+.table-box {
+    width: 90%;
+    background: rgba(255,255,255,0.85); /* readable */
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.table-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0b3c6f;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/* HEADER ROW */
+th {
+    padding: 12px;
+    background: linear-gradient(to right, #1aa3a3, #00c6a9);
+    color: white;
+    font-weight: bold;
+}
+
+/* DATA CELLS */
+td {
+    padding: 12px;
+    color: #333;
+}
+
+/* ROW EFFECTS */
+tr:nth-child(even) {
+    background: #f7fefe;
+}
+
+tr:hover {
+    background: #dff6f6;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    background: #ff4d4d;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: #1aa3a3;
+    color: white;
+}
+</style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src="{% static 'leftlogo.png' %}">
+        <h2><span class="life">LifeLine</span> <span class="record">Record</span></h2>
+    </div>
+
+    <div class="nav">
+        {% if usertype == 'admin' %}{% include 'admin_menu.html' %}
+        {% elif usertype == 'doctor' %}{% include 'doctor_menu.html' %}
+        {% elif usertype == 'patient' %}{% include 'patient_menu.html' %}
+        {% else %}<a href="{% url 'showindex' %}">Login</a>{% endif %}
+    </div>
+</div>
+
+<!-- TABLE -->
+<div class="container">
+    <div class="table-box">
+        <h2>Patient Feedback</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Rating</th>
+                    <th>Comments</th>
+                    <th>Feedback Date</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in userdict %}
+                <tr>
+                    <td>{{ i.patient }}</td>
+                    <td>{{ i.doctor }}</td>
+                    <td>{{ i.rating }}</td>
+                    <td>{{ i.comments }}</td>
+                    <td>{{ i.feedback_date }}</td>
+                    <td>
+                        <a href="{% url 'delfeedback' i.id %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 LifeLine Record | Digital Health System
+</div>
+
+</body>
+</html>

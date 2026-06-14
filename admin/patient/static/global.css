@@ -1,0 +1,91 @@
+/* =============================================
+   GLOBAL FONT SIZE OVERRIDES - LifeLine Record
+   ============================================= */
+
+/* Base font size increase */
+html {
+    font-size: 18px; /* was browser default 16px */
+}
+
+/* General body text */
+body {
+    font-size: 1rem; /* 18px */
+    line-height: 1.6;
+}
+
+/* Paragraphs */
+p {
+    font-size: 1rem; /* 18px */
+}
+
+/* Labels in forms */
+label {
+    font-size: 1rem; /* 18px */
+}
+
+/* Input, select, textarea */
+input,
+select,
+textarea {
+    font-size: 1rem !important; /* 18px */
+}
+
+/* Buttons */
+button,
+.btn {
+    font-size: 1.05rem !important; /* ~19px */
+}
+
+/* Navigation links */
+.nav a {
+    font-size: 1rem; /* 18px */
+}
+
+/* Headings - scaled up proportionally */
+h1 { font-size: 2.6rem; }   /* ~47px */
+h2 { font-size: 2rem;   }   /* ~36px */
+h3 { font-size: 1.6rem; }   /* ~29px */
+h4 { font-size: 1.3rem; }   /* ~23px */
+h5 { font-size: 1.1rem; }   /* ~20px */
+h6 { font-size: 1rem;   }   /* ~18px */
+
+/* Table text */
+table, th, td {
+    font-size: 1rem; /* 18px */
+}
+
+/* Logo heading - keep readable but not too big */
+.logo-area h2 {
+    font-size: 1.3rem !important;
+}
+
+/* Form box heading */
+.form-box h2 {
+    font-size: 1.7rem !important;
+}
+
+/* Card text */
+.card {
+    font-size: 1.05rem;
+}
+
+/* Service box */
+.service-box p {
+    font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+    font-size: 1rem;
+}
+
+/* Small helper text (error/success messages) */
+.msg-text {
+    font-size: 1rem;
+}
+
+/* Inline style overrides for selects added via style attr */
+select[style*="font-size:14px"],
+select[style*="font-size: 14px"] {
+    font-size: 1rem !important;
+}

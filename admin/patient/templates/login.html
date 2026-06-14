@@ -1,0 +1,300 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LifeLine Record Login</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url("{% static 'login1.png' %}") no-repeat center center/cover;
+            position: relative;
+        }
+
+        /* HEADER */
+        .header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* LOGO AREA */
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-area img {
+            width: 90px;
+            margin-right: 10px;
+        }
+
+        .logo-area h2 {
+            font-size: 22px;
+        }
+
+        /* NAVBAR */
+        .nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #160611;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #1aa3a3;
+        }
+
+        .left-content h1 {
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .life {
+            color: #0b3c6f;
+            /* dark blue */
+        }
+
+        .record {
+            color: #1aa3a3;
+            /* green/teal */
+        }
+
+        /* LEFT SIDE TEXT ON BACKGROUND */
+        .left-content {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            color: white;
+            z-index: 1;
+        }
+
+        .left-content img {
+            width: 500px;
+            margin-top: 90px;
+            margin-left: 200px;
+        }
+
+
+        /* overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(196, 236, 246, 0.4);
+        }
+
+
+        /* LOGIN CARD */
+        .login-box {
+            position: absolute;
+            top: 50%;
+            right: 8%;
+            transform: translateY(-50%);
+            width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            text-align: center;
+        }
+
+        .login-box img {
+            width: 150px;
+        }
+
+        .login-box h2 {
+            margin: 10px 0;
+            color: #0a5c7a;
+        }
+
+        .login-box p {
+            color: gray;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* INPUT */
+        .input-box {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-box i {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            color: #888;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .input-box input:focus {
+            border-color: #1aa3a3;
+            outline: none;
+        }
+
+        .input-box select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .input-box select:focus {
+            border-color: #1aa3a3;
+            outline: none;
+        }
+
+        .input-box label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .options a {
+            color: #1aa3a3;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #1aa3a3;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #148f8f;
+        }
+
+        .register {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #1aa3a3;
+            text-decoration: none;
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <img src='{% static "leftlogo.png" %}'>
+            <h2>
+                <span class="life">LifeLine</span>
+                <span class="record">Record</span>
+            </h2>
+        </div>
+
+        <div class="nav">
+            {% include 'index_menu.html' %}
+        </div>
+    </div>
+    <!-- LEFT BRANDING -->
+    <div class="left-content">
+        <img src='{% static "leftlogo.png" %}'>
+
+    </div>
+
+    <!-- LOGIN BOX -->
+    <div class="login-box">
+        <img src='{% static "leftlogo.png" %}'>
+        <h2>Welcome Back!</h2>
+        <p>Login to access your account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="text" name="t1" class="textbox" placeholder="Enter Username" required>
+
+            </div>
+
+            <div class="input-box">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="t2" class="textbox" placeholder="Enter Password" required>
+
+            </div>
+
+            <div class="input-box">
+                <label for="login-type">Type</label>
+                <select name="type" id="login-type" required>
+                    <option value="Admin">Admin</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Patient">Patient</option>
+                </select>
+            </div>
+
+            <div class="options">
+                <a href="{% url 'forgotpassword' %}">Forgot Password?</a>
+            </div>
+
+            {% if msg %}
+            <p style="color:red; font-size:14px; margin-bottom:10px;">{{ msg }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn" href="{% url 'logcheck' %}">Login →</button>
+
+        </form>
+
+        <div class="register">
+            Don’t have an account? <a href="{% url 'insertregistration' %}">Register here</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

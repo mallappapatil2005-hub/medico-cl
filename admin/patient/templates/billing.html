@@ -1,0 +1,292 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Billing Form - LifeLine Record</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* BODY BACKGROUND FIX */
+        body {
+            min-height: 100vh;
+            margin: 0;
+
+            background-image: url({% static 'login1.png' %});
+            background-size: cover;
+            /* full screen fit */
+            background-position: center;
+            /* center image */
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            /* smooth look */
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* OVERLAY FIX */
+        body::before {
+            content: "";
+            position: fixed;
+            /* IMPORTANT */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            background: rgba(196, 236, 246, 0.4);
+            z-index: -1;
+            /* send behind content */
+        }
+
+        /* HEADER */
+        .header {
+            width: 100%;
+            height: 70px;
+            background: rgba(146, 223, 240, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-area img {
+            width: 90px;
+            margin-right: 10px;
+        }
+
+        .life {
+            background: linear-gradient(to right, #0b3c6f, #1a73e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .record {
+            background: linear-gradient(to right, #1aa3a3, #00c6a9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #0b3c6f;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #1aa3a3;
+        }
+
+        /* CENTER WRAPPER */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* FORM CARD */
+        .form-container {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0b3c6f;
+        }
+
+        /* INPUT ALIGNMENT */
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 14px;
+        }
+
+        .input-box label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #0b3c6f;
+            font-size: 14px;
+        }
+
+        .input-box input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .input-box input:focus {
+            border-color: #1aa3a3;
+            outline: none;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #1aa3a3, #00c6a9);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #1aa3a3;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <img src="{% static 'leftlogo.png' %}">
+            <h2><span class="life">LifeLine</span> <span class="record">Record</span></h2>
+        </div>
+
+        <div class="nav">
+            {% if usertype == 'admin' %}{% include 'admin_menu.html' %}
+            {% elif usertype == 'doctor' %}{% include 'doctor_menu.html' %}
+            {% elif usertype == 'patient' %}{% include 'patient_menu.html' %}
+            {% else %}<a href="{% url 'showindex' %}">Login</a>{% endif %}
+        </div>
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div class="container">
+        <div class="form-container">
+            <h2>Billing Details</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="input-box">
+                    <label>Patient</label>
+                    <select id="patientSelect" name="t1"
+                        style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;"
+                        onchange="fillRecordId()">
+                        <option value="">-- Select Patient --</option>
+                        {% for pat in my_patients %}
+                        <option value="{{ pat }}">{{ pat }}</option>
+                        {% empty %}
+                        <option disabled>No accepted patients found</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="input-box">
+                    <label>Doctor</label>
+                    <input type="text" value="{{ username }}" readonly
+                        style="background:#f0f8ff; color:#0b3c6f; font-weight:600; cursor:not-allowed;">
+                    <input type="hidden" name="t2" value="{{ username }}">
+                </div>
+
+                <div class="input-box">
+                    <label>Medical Record Id</label>
+                    <input type="text" id="medRecordId" name="t3" readonly placeholder="Auto-filled on patient select"
+                        style="background:#f0f8ff; color:#0b3c6f; font-weight:600; cursor:not-allowed;">
+                </div>
+
+                <div class="input-box">
+                    <label>Total Amount</label>
+                    <input type="number" name="t4" min="0" placeholder="Enter amount">
+                </div>
+
+                <div class="input-box">
+                    <label>Payment Method</label>
+                    <select name="t5"
+                        style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;">
+                        <option value="Cash">Cash</option>
+                    </select>
+                </div>
+
+                <div class="input-box">
+                    <label>Billing Date</label>
+                    <input type="date" id="uploaddate" name="t6">
+                </div>
+
+                <div class="input-box">
+                    <label>Status</label>
+                    <select name="t7"
+                        style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+
+                <button class="btn">Submit</button>
+            </form>
+            {% if msg %}
+            <p style="text-align:center; margin-top:15px; color:green; font-weight:600;">{{ msg }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <script>
+        // Auto-set today's date
+        document.getElementById("uploaddate").value =
+            new Date().toISOString().split('T')[0];
+
+        // Patient → Medical Record ID map from server
+        const recordMap = {{ record_map_json| safe }};
+
+        function fillRecordId() {
+            const patient = document.getElementById('patientSelect').value;
+            const recField = document.getElementById('medRecordId');
+            if (patient && recordMap[patient] !== undefined && recordMap[patient] !== '') {
+                recField.value = recordMap[patient];
+                recField.style.color = '#0b3c6f';
+            } else if (patient) {
+                recField.value = 'No record found';
+                recField.style.color = '#cc0000';
+            } else {
+                recField.value = '';
+            }
+        }
+    </script>
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 LifeLine Record | Digital Health System
+    </div>
+
+</body>
+
+</html>

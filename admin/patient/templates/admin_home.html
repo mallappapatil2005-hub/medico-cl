@@ -1,0 +1,262 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient Home - LifeLine Record</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: url({% static "login1.png" %}) no-repeat center/cover;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+    height: 70px;
+    background: #d0f4f7;
+    padding: 0 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-area img {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-area h2 {
+    color: #0b3c6f;
+}
+
+/* NAV */
+.nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+
+/* HERO SLIDER */
+.hero {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slider {
+    display: flex;
+    width: 300vw;
+    height: 100%;
+    animation: slide 20s infinite;
+}
+
+.slider img {
+    width: 100vw;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* ANIMATION */
+@keyframes slide {
+    0%, 25% { transform: translateX(0); }
+    30%, 55% { transform: translateX(-100vw); }
+    60%, 85% { transform: translateX(-200vw); }
+    100% { transform: translateX(0); }
+}
+
+/* DARK OVERLAY */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.section-title span {
+    background: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #0b3c6f;
+}
+
+/* MODULES */
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 0 60px 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-bottom: 4px solid #1aa3a3;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card i {
+    font-size: 30px;
+    color: #1aa3a3;
+}
+
+.card h3 {
+    color: #0b3c6f;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* FOOTER */
+.footer {
+     background: #1aa3a3;
+    background: #1aa3a3;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+            bottom: 0;
+            width: 100%;
+}
+</style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src='{% static "leftlogo.png" %}'>
+        <h2>LifeLine Record</h2>
+    </div>
+
+    <div class="nav">
+        {% include 'admin_menu.html' %}
+    </div>
+</div>
+
+<!-- HERO (NO TEXT CONTENT) -->
+<div class="hero">
+    <div class="slider">
+        <img src="{% static 'side1.jpeg' %}">
+        <img src='{% static "side2.jpeg" %}'>
+        <img src='{% static "side3.jpeg" %}'>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="section-title">
+    <span>Admin Modules</span>
+</div>
+
+<!-- MODULES -->
+<div class="modules">
+
+    <div class="card">
+        <i class="fa fa-user"></i>
+        <div>
+            <h3>Doctor Management</h3>
+            <p>Add, update and manage doctor details.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-calendar-check"></i>
+        <div>
+            <h3>Patient Management</h3>
+            <p>Manage patient profiles and medical history.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-file-medical"></i>
+        <div>
+            <h3>Appointments</h3>
+            <p>Monitor and manage all patient appointments.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-file-upload"></i>
+        <div>
+            <h3>Lab Tests</h3>
+            <p>Track patient test reports and lab details.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-notes-medical"></i>
+        <div>
+            <h3>Billing System</h3>
+            <p>Manage billing, payments and insurance records.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-comment-medical"></i>
+        <div>
+            <h3>Medical Records</h3>
+            <p>Access patient diagnoses and treatment history.</p>
+        </div>
+    </div>
+     <div class="card">
+        <i class="fa fa-comment-medical"></i>
+        <div>
+            <h3>Prescriptions</h3>
+            <p>Manage medicines and prescription details.</p>
+        </div>
+    </div>
+     <div class="card">
+        <i class="fa fa-comment-medical"></i>
+        <div>
+            <h3>Feedback System</h3>
+            <p>Review patient feedback and doctor ratings.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 LifeLine Record | Patient Panel
+</div>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration - LifeLine Record</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url("{% static 'login1.png' %}") no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(196, 236, 246, 0.4);
+            z-index: -1;
+        }
+
+        /* HEADER */
+        .header {
+            height: 70px;
+            background: rgba(140, 212, 246, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-area img {
+            width: 90px;
+            margin-right: 10px;
+        }
+
+        .life {
+            color: #0b3c6f;
+            font-weight: bold;
+        }
+
+        .record {
+            color: #007a7a;
+            font-weight: bold;
+        }
+
+        .nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #0b3c6f;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        /* CENTER */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FORM CARD */
+        .form-box {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0b3c6f;
+        }
+
+        /* INPUTS */
+        .input-box {
+            margin-bottom: 14px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #0b3c6f;
+        }
+
+        .input-box input,
+        .input-box textarea,
+        .input-box select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus,
+        .input-box select:focus {
+            border-color: #1aa3a3;
+            outline: none;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #1aa3a3, #00c6a9);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #1aa3a3;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <img src="{% static 'leftlogo.png' %}">
+            <h2><span class="life">LifeLine</span> <span class="record">Record</span></h2>
+        </div>
+
+        <div class="nav">
+            <a href="{% url 'showindex' %}">Home</a>
+            <a href="{% url 'logcheck' %}">Login</a>
+        </div>
+    </div>
+
+
+    <!-- FORM -->
+    <div class="container">
+        <div class="form-box">
+            <h2>User Registration</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="input-box">
+                    <label>Name</label>
+                    <input type="text" name="t1" maxlength="40" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Email</label>
+                    <input type="email" name="t2" maxlength="40" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" name="t3" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"  required>
+                </div>
+
+                <!-- ── SECURITY QUESTIONS (2 random) ─────────────────── -->
+                <div style="background:linear-gradient(135deg,#e8f8f5,#d1f2eb);
+                            border-left:4px solid #1aa3a3; border-radius:8px;
+                            padding:12px 14px; margin-bottom:14px;">
+                    <p style="color:#0b3c6f; font-weight:700; margin-bottom:10px; font-size:0.95rem;">
+                        🔐 Security Questions
+                    </p>
+
+                    <!-- Question 1 -->
+                    <div class="input-box" style="margin-bottom:10px;">
+                        <label style="color:#0b3c6f;">{{ q1 }}</label>
+                        <input type="hidden" name="q1" value="{{ q1 }}">
+                        <input type="text" name="a1" placeholder="Your answer" required autocomplete="off">
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="input-box" style="margin-bottom:0;">
+                        <label style="color:#0b3c6f;">{{ q2 }}</label>
+                        <input type="hidden" name="q2" value="{{ q2 }}">
+                        <input type="text" name="a2" placeholder="Your answer" required autocomplete="off">
+                    </div>
+                </div>
+                <!-- ─────────────────────────────────────────────────── -->
+
+                <div class="input-box">
+                    <label>Contact</label>
+                    <input type="text" name="t4" pattern="^[6-9]\d{9}$" maxlength="10" required>
+                </div>
+
+                <div class="input-box">
+                    <label>City</label>
+                    <input type="text" name="t5" maxlength="30" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Address</label>
+                    <textarea name="t6" maxlength="100" required></textarea>
+                </div>
+
+                <div class="input-box">
+                    <label>Role</label>
+                    <select name="t7" required>
+                        <option value="">--Select Role--</option>
+                        <option value="admin">Admin</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="patient">Patient</option>
+                    </select>
+                </div>
+
+                {% if msg %}
+                <p style="text-align:center; margin-bottom:10px; font-weight:600;
+                   color:{% if 'successfully' in msg %}green{% else %}red{% endif %};">
+                    {{ msg }}
+                </p>
+                {% endif %}
+
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 LifeLine Record | Digital Health System
+    </div>
+
+</body>
+
+</html>

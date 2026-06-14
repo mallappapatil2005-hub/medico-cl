@@ -1,0 +1,287 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Home - LifeLine Record</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: url({% static "login1.png" %}) no-repeat center/cover;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+    height: 70px;                 /* FIXED HEIGHT */
+    background: #d0f4f7;
+    padding: 0 50px;              /* remove top-bottom padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;          /* vertical center */
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-area img {
+    height: 90px;                 /* FIX logo size */
+    width: auto;                  /* keep ratio */
+    object-fit: contain;
+}
+
+
+.logo-area h2 {
+    color: #0b3c6f;
+}
+
+.nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+/* NAV */
+.nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #0b3c6f;
+    font-weight: 500;
+}
+
+/* HERO SLIDER */
+.hero {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slider {
+    display: flex;
+    width: 300vw;
+    height: 100%;
+    animation: slide 20s infinite;
+}
+
+.slider img {
+    width: 100vw;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* ANIMATION */
+@keyframes slide {
+    0%, 25% { transform: translateX(0); }
+    30%, 55% { transform: translateX(-100vw); }
+    60%, 85% { transform: translateX(-200vw); }
+    100% { transform: translateX(0); }
+}
+
+/* OVERLAY */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 60px;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 45px;
+}
+
+.hero p {
+    margin-top: 10px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.section-title span {
+    background: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #0b3c6f;
+}
+
+/* MODULES */
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 0 60px 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-bottom: 4px solid #1aa3a3;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card i {
+    font-size: 30px;
+    color: #1aa3a3;
+}
+
+.card h3 {
+    color: #0b3c6f;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* FOOTER */
+.footer {
+    background: #1aa3a3;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;            /* stick to bottom */
+            bottom: 0;
+            width: 100%;
+}
+</style>
+    <link rel="stylesheet" href="{% static 'global.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src='{% static "leftlogo.png" %}'>
+        <h2>LifeLine Record</h2>
+    </div>
+
+    <div class="nav">
+        {% include 'doctor_menu.html' %}
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="slider">
+        <img src='{% static "side1.jpeg" %}'>
+        <img src='{% static "side2.jpeg" %}'>
+        <img src='{% static "side3.jpeg" %}'>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="section-title">
+    <span>Doctor Modules</span>
+</div>
+
+<!-- MODULES -->
+<div class="modules">
+
+    <div class="card">
+        <i class="fa fa-user-injured"></i>
+        <div>
+            <h3>My Patients</h3>
+            <p>View and manage patient records.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-calendar-check"></i>
+        <div>
+            <h3>Appointments</h3>
+            <p>Check and manage appointment schedules.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-file-medical"></i>
+        <div>
+            <h3>Medical Records</h3>
+            <p>Update diagnosis, reports and prescriptions.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <i class="fa fa-notes-medical"></i>
+        <div>
+            <h3>Prescriptions</h3>
+            <p>Create and manage patient prescriptions.</p>
+        </div>
+    </div>
+    <div class="card">
+    <i class="fa fa-vials"></i>
+    <div>
+        <h3>Lab Tests</h3>
+        <p>View and update patient lab test reports.</p>
+    </div>
+</div>
+
+<div class="card">
+    <i class="fa fa-comments"></i>
+    <div>
+        <h3>Patient Feedback</h3>
+        <p>Check feedback and reviews from patients.</p>
+    </div>
+</div>
+
+<div class="card">
+    <i class="fa fa-file-prescription"></i>
+    <div>
+        <h3>Treatment Plans</h3>
+        <p>Create and manage treatment plans for patients.</p>
+    </div>
+</div>
+
+<div class="card">
+    <i class="fa fa-user-doctor"></i>
+    <div>
+        <h3>Doctor Profile</h3>
+        <p>Manage profile details and specialization info.</p>
+    </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 LifeLine Record | Doctor Panel
+</div>
+
+</body>
+</html>
